@@ -7,5 +7,8 @@ scikit-learn==1.9.1
 cleanlab==2.9.0
 datasketch==2.0.0
 openpyxl==3.1.5
+# added for the revision analyses (v1.1.0)
+statsmodels==0.15.0
+matplotlib==3.11.2
 # GPU notebooks (installed inside Colab by the notebooks themselves):
 # transformers, accelerate, bitsandbytes, datasets, sentence-transformers, torch

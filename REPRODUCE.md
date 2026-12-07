@@ -1,6 +1,6 @@
 # Reproducing the analysis from raw data
 
-Run every command from the repository root with `PYTHONPATH=.`. Outputs go to `out/` (and `share/` for files that are uploaded to Colab). Times are for a 4-core CPU with 7 GB RAM unless noted.
+Run every command from the repository root with `PYTHONPATH=.`. Outputs go to `out/` (and `share/` for files that are uploaded to Colab). Times are for a 4-core CPU with 7 GB RAM unless noted. Phases 2-5 are those of the first release (v1.0.0); the analyses added in the revision follow them.
 
 ## Phase 2: structural audit
 
@@ -27,7 +27,7 @@ Run every command from the repository root with `PYTHONPATH=.`. Outputs go to `o
 | Evaluation | `python scripts/run_eval_models.py` | `out/model_results.csv`, `out/model_rankings.json` |
 | Statistics | `python scripts/run_stats.py`, `python scripts/run_cross_len.py` | `out/stats_4_5.json`, `out/cross_len.json` |
 
-## Phase 5: IMDB external validation
+## Phase 5: IMDB English comparison
 
 | Step | Command | Output |
 | --- | --- | --- |
@@ -35,6 +35,38 @@ Run every command from the repository root with `PYTHONPATH=.`. Outputs go to `o
 | BERT-base, RoBERTa-base, Qwen3-8B (GPU) | `python scripts/make_faz5_notebook.py`, run `notebooks/Faz5_IMDB.ipynb` on Colab (~1.5 h; upload `share/imdb_colab_keys.parquet` when asked); unzip into `faz5_in/` | `faz5_in/*.parquet` |
 | Joint analysis | `python scripts/run_imdb_tf.py` | `out/imdb_tf_results.json` |
 
+## Revision analyses (release v1.1.0)
+
+Order: `bash tools/reproduce_tables.sh`, then `bash tools/reproduce_revision.sh`. The second script runs the steps below, writes everything to `out/` (one log per step in `out/revision_logs/`) and ends with `tools/verify_revision.py`, which compares every regenerated number with `release_data/results/revision/`. It needs the raw datasets of `data/README.md` and about 7 GB of RAM. It refuses to start if `out/` still holds revision outputs of an earlier run.
+
+| Step (script in `scripts/revision/`) | Content | Output in `out/` |
+| --- | --- | --- |
+| `rev_analysis.py` | gold-set scores, per-class results, cleaning, composition and label effects, pairwise verdicts and power, annotation agreement | `rev_results.json` |
+| `rev_extra.py` | same items scored with original and gold labels | `rev_extra.json` |
+| `rev_is1.py`, `rev_is1_extra.py` | benchmark-test pair differences, cross-dataset contamination and negative control (TF-IDF), neutral-class reference in the reverse direction and with the two further corpora, zero-shot LLM against gold | `json/rev_is1.json` |
+| `rev_imdb_leak.py`, `rev_neutral_auc.py` | IMDB leakage count; threshold-free neutral comparison | merged into `rev_is1.json` |
+| `rev_is2.py`, `rev_is2_merge.py` | GPU runs of the revision: one vs three epochs, verdicts, validation loss, contamination by model family, neutral-class reference with transformers | `rev_is2.json` |
+| `rev_is4.py` | agreed-only, random-stratum-only and per-class results of the three-epoch models | `rev_is4.json` |
+| `rev_tables.py`, `rev_is2_tables.py` | working spreadsheets of the same numbers (column headers in Turkish) | `revision_tables_{cpu,gpu}.xlsx` |
+| `make_supplement_tables.py` | Supplementary Tables S1-S14 | `supplement/` |
+| `make_figures.py` | Figures 3 and 4 | `figures/` |
+
+Without `--refit` no model is trained: the item-level predictions of the retrained TF-IDF + LR models are read from `release_data/predictions/tfidf_refit/`, and two result sections that consist of the retraining itself (`refit_reproducibility`, and the TF-IDF part of the third-corpus reference) are copied from the shipped files; without `--third`, the check of the BERTurk runs on the two review corpora is copied too. The verifier lists whatever was copied.
+
+### Retraining the TF-IDF + LR models (optional)
+
+```bash
+pip install datasets huggingface_hub                      # only for the download below
+python tools/fetch_third_corpora.py faz4_r1_derlemler.zip  # two review corpora, pinned revisions (texts are not in this repository)
+bash tools/reproduce_revision.sh --refit --third faz4_r1_derlemler.zip
+```
+
+This takes about 2.5 hours on a 2-core CPU; the double-precision winvoker fit needs about 5 GB of memory. In our end-to-end check in a clean environment on the same kind of machine, retraining reproduced the shipped revision results and the shipped predictions of the retrained models. The large training sets are sensitive to numerical details (see Determinism), so on other hardware differences are expected there, and in this mode `verify_revision.py` lists them instead of failing.
+
+### Retraining the transformers of the revision (GPU)
+
+`notebooks/Faz4_R1.ipynb` (generator: `scripts/revision/make_faz4_r1_notebook.py`) runs on a Colab T4 in about 20 hours over several sessions: one- and three-epoch runs on TRSAv1 and the winvoker subsample, one-epoch runs on the full winvoker training split, and BERTurk on the two review corpora. It reads the split files of Phase 4 and `faz4_r1_extra.zip`, which `python scripts/revision/make_faz4_r1_extra.py out` builds from your reconstructed annotation file (it contains benchmark texts and is therefore not distributed). The outputs of our runs, without any text, are in `release_data/predictions/faz4_r1/`.
+
 ## Determinism
 
-All CPU steps use fixed seeds (splits 0/1/2, bootstrap seed 0, annotation sampling 20261007) and give identical results on rerun. GPU fine-tuning was not forced to be deterministic; across seeds, macro-F1 standard deviation was ≤ 0.025 (TMPR XLM-R gold) and ≤ 0.001 for IMDB accuracy. Software versions are pinned in `requirements.txt`.
+All steps are scripted and run with fixed seeds (splits 0/1/2, bootstrap seed 0 unless a script states another, annotation sampling 20261007, threshold inspection 20261203). Every table and statistic is regenerated from the released prediction files. Retraining reproduces the released TF-IDF predictions exactly for the two small benchmarks; for the two large training sets, retrained models agree with the released predictions on 98–99.5% of items (Supplementary Table S9), and on the same machine a change of numerical precision alone alters 0.7% of predictions. GPU fine-tuning was not forced to be deterministic; across seeds, macro-F1 standard deviation was ≤ 0.025 (TMPR XLM-R gold) and ≤ 0.001 for IMDB accuracy. Software versions are pinned in `requirements.txt`.

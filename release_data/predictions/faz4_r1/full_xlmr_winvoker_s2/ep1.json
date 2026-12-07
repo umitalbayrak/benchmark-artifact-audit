@@ -1,0 +1,9 @@
+{
+ "epoch": 1,
+ "dirty_f1": 0.9449751598127234,
+ "dirty_acc": 0.9692870425240615,
+ "clean_f1": 0.9447892695552023,
+ "gold_f1": 0.6403777003368075,
+ "wvgold_neutral_hit": 0,
+ "wvgold_neutral_n": 20
+}

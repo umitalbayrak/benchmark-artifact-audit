@@ -1,0 +1,20 @@
+{
+ "tag": "e3_berturk_winvoker_s0",
+ "part": "e3",
+ "model": "berturk",
+ "dataset": "winvoker",
+ "seed": 0,
+ "n_train": 100000,
+ "epochs": 3,
+ "labels": [
+  "negative",
+  "neutral",
+  "positive"
+ ],
+ "minutes": 44.9,
+ "torch": "2.14.1+cu130",
+ "transformers": "5.25.1",
+ "pandas": "2.2.3",
+ "python": "3.13.16",
+ "gpu": "Tesla T4"
+}

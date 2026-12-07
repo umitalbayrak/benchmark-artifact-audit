@@ -1,0 +1,156 @@
+{
+ "TMPR": {
+  "n": 1080,
+  "n_clean": 1080,
+  "llm": [
+   0.7645,
+   0.7645
+  ],
+  "tfidf": [
+   0.8222,
+   0.8222
+  ],
+  "tfidf_fulltest_s0": 0.8222,
+  "berturk": [
+   0.8471,
+   0.8471
+  ],
+  "berturk_fulltest_s0": 0.8471,
+  "xlmr": [
+   0.8174,
+   0.8174
+  ],
+  "xlmr_fulltest_s0": 0.8174
+ },
+ "TMRD": {
+  "n": 2000,
+  "n_clean": 1982,
+  "llm": [
+   0.9138,
+   0.9135
+  ],
+  "tfidf": [
+   0.926,
+   0.9253
+  ],
+  "tfidf_fulltest_s0": 0.9269,
+  "berturk": [
+   0.942,
+   0.9415
+  ],
+  "berturk_fulltest_s0": 0.9412,
+  "xlmr": [
+   0.9235,
+   0.9228
+  ],
+  "xlmr_fulltest_s0": 0.9216
+ },
+ "TRSAv1": {
+  "n": 2000,
+  "n_clean": 1768,
+  "llm": [
+   0.5871,
+   0.5929
+  ],
+  "tfidf": [
+   0.8006,
+   0.7989
+  ],
+  "tfidf_fulltest_s0": 0.8086,
+  "berturk": [
+   0.8245,
+   0.8221
+  ],
+  "berturk_fulltest_s0": 0.8361,
+  "xlmr": [
+   0.819,
+   0.8164
+  ],
+  "xlmr_fulltest_s0": 0.824
+ },
+ "winvoker": {
+  "n": 2000,
+  "n_clean": 1962,
+  "llm": [
+   0.7491,
+   0.7494
+  ],
+  "tfidf": [
+   0.9364,
+   0.9353
+  ],
+  "tfidf_fulltest_s0": 0.9145,
+  "berturk": [
+   0.9585,
+   0.9576
+  ],
+  "berturk_fulltest_s0": 0.9445,
+  "xlmr": [
+   0.9464,
+   0.9462
+  ],
+  "xlmr_fulltest_s0": 0.9278
+ },
+ "TMPR_label_effect": {
+  "per_model": {
+   "tfidf": [
+    -0.0639,
+    -0.1352,
+    0.0016
+   ],
+   "berturk": [
+    -0.0094,
+    -0.0859,
+    0.0593
+   ],
+   "xlmr": [
+    0.0454,
+    -0.0255,
+    0.1153
+   ]
+  },
+  "pair_diff_change": {
+   "tfidf-berturk": [
+    -0.0546,
+    -0.1174,
+    -0.0018
+   ],
+   "tfidf-xlmr": [
+    -0.1093,
+    -0.1881,
+    -0.0453
+   ],
+   "berturk-xlmr": [
+    -0.0548,
+    -0.1031,
+    -0.0159
+   ]
+  }
+ },
+ "gold_removal": {
+  "TMPR": {
+   "rows_total": 5600,
+   "unique_gold_texts": 200,
+   "rows_removed": 200,
+   "extra_copies_removed": 0
+  },
+  "TMRD": {
+   "rows_total": 10660,
+   "unique_gold_texts": 200,
+   "rows_removed": 200,
+   "extra_copies_removed": 0
+  },
+  "TRSAv1": {
+   "rows_total": 150000,
+   "unique_gold_texts": 337,
+   "rows_removed": 440,
+   "extra_copies_removed": 103
+  },
+  "winvoker": {
+   "rows_total": 489644,
+   "unique_gold_texts": 250,
+   "rows_removed": 274,
+   "extra_copies_removed": 24
+  }
+ }
+}

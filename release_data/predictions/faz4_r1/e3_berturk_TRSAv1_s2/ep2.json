@@ -1,0 +1,14 @@
+{
+ "epoch": 2,
+ "val_n": 5542,
+ "val_loss": 0.4169183671474457,
+ "val_acc": 0.8433778419343197,
+ "dirty_f1": 0.8342446721664397,
+ "dirty_acc": 0.8360858518320406,
+ "clean_f1": 0.8371052889424034,
+ "wvgold_neutral_hit": 12,
+ "wvgold_neutral_n": 20,
+ "gold_f1": 0.8396725640134256,
+ "trsgold_neutral_hit": 29,
+ "trsgold_neutral_n": 36
+}

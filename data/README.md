@@ -11,6 +11,8 @@ None of the benchmark texts are redistributed in this repository (see `../DATA_S
 | IMDB Large Movie Review Dataset v1.0 (Maas et al., 2011) | ai.stanford.edu/~amaas/data/sentiment | `data/imdb/aclImdb/` |
 | IMDB label errors, MTurk validation (Northcutt et al., 2021; Apache-2.0) | GitHub: `cleanlab/label-errors` | `label-errors/mturk/imdb_mturk.json` (repository root) |
 
+Optional, only for retraining the neutral-class reference models of the revision: Vitamins-Supplements Reviews and MüşteriYorumları (Hugging Face, `turkish-nlp-suite`; CC BY-SA 4.0). `python tools/fetch_third_corpora.py faz4_r1_derlemler.zip` downloads the revisions used in the paper.
+
 The folder names with hash prefixes (e.g. `c704dcc2-winvoker`) are kept for compatibility with the original analysis.
 
 **Version check.** `tools/prepare_from_release.py` verifies every text against a SHA-1 digest. If a dataset version differs from the one we used (for example, rows re-ordered or edited upstream), the script stops and names the first mismatching item.

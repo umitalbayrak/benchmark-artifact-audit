@@ -1,0 +1,20 @@
+{
+ "tag": "third_berturk_vitamin_s0",
+ "part": "third",
+ "model": "berturk",
+ "dataset": "vitamin",
+ "seed": 0,
+ "n_train": 22383,
+ "epochs": 1,
+ "labels": [
+  "negative",
+  "neutral",
+  "positive"
+ ],
+ "minutes": 9.2,
+ "torch": "2.14.1+cu130",
+ "transformers": "5.25.1",
+ "pandas": "2.2.3",
+ "python": "3.13.16",
+ "gpu": "Tesla T4"
+}

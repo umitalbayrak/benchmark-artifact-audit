@@ -1,0 +1,20 @@
+{
+ "tag": "e3_berturk_TRSAv1_s0",
+ "part": "e3",
+ "model": "berturk",
+ "dataset": "TRSAv1",
+ "seed": 0,
+ "n_train": 113666,
+ "epochs": 3,
+ "labels": [
+  "negative",
+  "neutral",
+  "positive"
+ ],
+ "minutes": 45.7,
+ "torch": "2.14.1+cu130",
+ "transformers": "5.25.1",
+ "pandas": "2.2.3",
+ "python": "3.13.16",
+ "gpu": "Tesla T4"
+}

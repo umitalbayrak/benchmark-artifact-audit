@@ -1,0 +1,20 @@
+{
+ "tag": "third_berturk_musteri_s2",
+ "part": "third",
+ "model": "berturk",
+ "dataset": "musteri",
+ "seed": 2,
+ "n_train": 42288,
+ "epochs": 1,
+ "labels": [
+  "negative",
+  "neutral",
+  "positive"
+ ],
+ "minutes": 10.4,
+ "torch": "2.14.1+cu130",
+ "transformers": "5.25.1",
+ "pandas": "2.2.3",
+ "python": "3.13.16",
+ "gpu": "Tesla T4"
+}

@@ -1,7 +1,7 @@
 {
   "title": "Benchmark Artifact Audit: code and data for auditing sentiment analysis benchmarks",
   "upload_type": "software",
-  "description": "Code, hashed indices, human-validated gold annotations, model predictions and aggregate results for the paper 'Are We Benchmarking Models or Dataset Artifacts? A Reproducible Audit Framework for Sentiment Analysis Benchmarks — Evidence from Turkish Low-Resource Benchmarks with English External Validation'. No third-party benchmark texts or original labels are redistributed; they are rebuilt from the user's own copy of each dataset (see DATA_SHARING.md).",
+  "description": "Code, hashed indices, human-validated gold annotations, model predictions and aggregate results for the paper 'Are We Benchmarking Models or Dataset Artifacts? A Reproducible Audit Framework for Sentiment Analysis Benchmarks — Evidence from Turkish Low-Resource Benchmarks with an English Comparison'. Version 1.1.0 accompanies the revised manuscript and adds the revision analyses, the item-level predictions of all retrained models and the Qwen3-8B predictions on the Turkish benchmarks. No third-party benchmark texts or original labels are redistributed; they are rebuilt from the user's own copy of each dataset (see DATA_SHARING.md).",
   "creators": [
     {
       "name": "Albayrak, Ümit",

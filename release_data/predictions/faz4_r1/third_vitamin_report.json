@@ -1,0 +1,18 @@
+{
+ "n_raw": 238590,
+ "n_nonempty": 238301,
+ "n_after_conflict": 222455,
+ "n_after_dedup": 200026,
+ "n_ge4_words": 186829,
+ "overlap_ge4_TRSAv1": 1033,
+ "overlap_ge4_TRSAv1_pct": 0.553,
+ "overlap_ge4_winvoker": 966,
+ "overlap_ge4_winvoker_pct": 0.517,
+ "removed_eval_match_other": 15,
+ "n_final": 198292,
+ "label_counts": {
+  "positive": 173047,
+  "negative": 15919,
+  "neutral": 9326
+ }
+}

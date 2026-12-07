@@ -1,0 +1,20 @@
+{
+ "tag": "full_xlmr_winvoker_s0",
+ "part": "full",
+ "model": "xlmr",
+ "dataset": "winvoker",
+ "seed": 0,
+ "n_train": 440433,
+ "epochs": 1,
+ "labels": [
+  "negative",
+  "neutral",
+  "positive"
+ ],
+ "minutes": 79.2,
+ "torch": "2.14.1+cu130",
+ "transformers": "5.25.1",
+ "pandas": "2.2.3",
+ "python": "3.13.16",
+ "gpu": "Tesla T4"
+}
