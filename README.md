@@ -4,7 +4,7 @@ Code, audit outputs and model predictions for the paper
 
 > **Are We Benchmarking Models or Dataset Artifacts? A Reproducible Audit Framework for Sentiment Analysis Benchmarks — Evidence from Turkish Low-Resource Benchmarks with an English Comparison**
 >
-> Ümit Albayrak — Department of Computer Technologies, Ilgin Vocational School, Selcuk University, Konya 42600, Turkey
+> Ümit Albayrak — Department of Computer Technologies, Ilgin Vocational School, Selcuk University, Konya 42600, Türkiye
 >
 > Manuscript under review. Citation details will be added on publication.
 
@@ -74,7 +74,7 @@ To rerun everything from raw data (including training), follow `REPRODUCE.md`.
 | TMPR | XLM-R | 0.814 | 0.814 | 0.837 |
 | TMPR | TF-IDF + LR | 0.824 | 0.824 | 0.742 |
 
-Structural cleaning changed macro-F1 by at most 0.002 and no ranking, but removed enough to put rankings to a test only in TRSAv1. In TMPR, where an estimated 20% of rateable labels are wrong, all in one direction, the ranking changed on the gold set (dirty vs gold τ = −0.33), mainly because TF-IDF + LR fell clearly below XLM-R. In winvoker, no trained model recognized any of the 20 human-validated neutral reviews, while models trained on review-based neutral classes recognized more than half. Gold sets of this size cannot resolve most small benchmark differences. Full results are in `release_data/results/`.
+Structural cleaning changed the macro-F1 of the three main models by at most 0.002 and left their order unchanged in all four benchmarks, but removed enough to put rankings to a test only in TRSAv1. In TMPR, where an estimated 20% of rateable labels are wrong, all in one direction, the ranking changed on the gold set (dirty vs gold τ = −0.33), mainly because TF-IDF + LR fell clearly below XLM-R. In winvoker, no trained model recognized any of the 20 human-validated neutral reviews, while models trained on review-based neutral classes recognized more than half. Gold sets of this size cannot resolve most small benchmark differences. Full results are in `release_data/results/`.
 
 ## License
 
