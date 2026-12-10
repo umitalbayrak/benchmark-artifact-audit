@@ -2,7 +2,7 @@
 
 Usage (repo root, after tools/prepare_from_release.py):
     PYTHONPATH=. python scripts/revision/make_supplement_tables.py <out_dir> [<json_dir>]
-<json_dir> holds rev_results.json, rev_is1.json, rev_is2.json and rev_is4.json (default: release_data/results/revision).
+<json_dir> holds rev_results.json, rev_is1.json, rev_is2.json, rev_is4.json and rev_is7c.json (default: release_data/results/revision).
 Writes <out_dir>/supplement_tables.json (titles, headers, formatted cells, notes) and one CSV per table panel.
 TRSAv1 and winvoker transformer rows use the three-epoch runs unless a column says otherwise."""
 import csv, json, sys, itertools
@@ -322,13 +322,50 @@ for z in L["pooled_by_error_type_counts"]:
         cells.append(f"{q[0]['llm_equals_gold']} / {q[0]['llm_equals_original']} / {q[0]['llm_other']}" if q else DASH)
     assert sum(e["n"] for d in DS for e in L[d]["by_error_type"] if (e["original"], e["gold"]) == key) == z["n"]
     c_rows.append([f"{z['original']} → {z['gold']}", *cells, z["n"], f"{z['llm_equals_gold']} / {z['llm_equals_original']} / {z['llm_other']}"])
-table("S11", "Zero-shot Qwen3-8B labels against the human gold labels on the audited items.",
-      [panel(["Benchmark", "Mislabelled items (original ≠ gold)", "LLM = gold", "LLM = original", "LLM = other class", "Design-weighted share LLM = gold [95% CI]"], a_rows, "(a) Items whose original label is wrong", [14, 22, 12, 13, 14, 30]),
+# external relabels (ChatGPT-4o-mini labels provided by the authors of Ezin et al., 2024 / Savran Kiziltepe et al., 2025; only derived counts are shipped)
+X = json.load(open(J / "rev_is7c.json"))["external_llm_vs_gold"]; XD = ["TRSAv1", "winvoker"]
+d_rows, e_rows, f_rows = [], [], []
+for d in XD:
+    x = X[d]
+    for nm, k, nk, pk in (("ChatGPT-4o-mini", "external_llm", "external_neutral", "external_on_polar_gold"), ("Qwen3-8B, same items", "qwen_same_items", "qwen_neutral", "qwen_on_polar_gold")):
+        z = x[k]; w, c, r = z["weighted"], z["ci"], z["raw"]
+        d_rows.append([d, nm, f"{x['matched']['n']} of {x['gold_set']['n']}", z["n_errors"], r["errors_llm_equals_gold"], r["errors_llm_equals_original"], r["errors_llm_other"],
+                       f"{pct(w['on_errors_llm_equals_gold'])} [{pct(c['on_errors_llm_equals_gold'][0])}, {pct(c['on_errors_llm_equals_gold'][1])}]"])
+        e_rows.append([d, nm, f"{r['correct_llm_disagrees']} of {z['n_correct_labels']}", pct(w["accuracy_original_labels"]), pct(w["accuracy_llm_labels"]),
+                       f"{pts(w['accuracy_change_llm_minus_original'])} {pci(c['accuracy_change_llm_minus_original'])}",
+                       f"{x['gold_neutral'][nk]} of {x['gold_neutral']['n']}", f"{x['neutral_predictions'][pk]} of {x['neutral_predictions']['n_polar_gold']}"])
+keys = []
+for d in XD:
+    for e in X[d]["external_llm"]["by_error_type"]:
+        if (e["original"], e["gold"]) not in keys: keys.append((e["original"], e["gold"]))
+tot = {k: [0, 0, 0, 0] for k in keys}
+for k in keys:
+    cells = []
+    for d in XD:
+        q = [e for e in X[d]["external_llm"]["by_error_type"] if (e["original"], e["gold"]) == k]
+        cells.append(f"{q[0]['llm_equals_gold']} / {q[0]['llm_equals_original']} / {q[0]['llm_other']}" if q else DASH)
+        if q: tot[k] = [a + b for a, b in zip(tot[k], (q[0]["n"], q[0]["llm_equals_gold"], q[0]["llm_equals_original"], q[0]["llm_other"]))]
+    f_rows.append([tot[k][0], f"{k[0]} → {k[1]}", *cells, tot[k][0], f"{tot[k][1]} / {tot[k][2]} / {tot[k][3]}"])
+f_rows = [r[1:] for r in sorted(f_rows, key=lambda r: -r[0])]
+xp, xt, xv = X["provided"], X["TRSAv1"], X["winvoker"]; iv = xt["external_llm_id_verified_only"]
+table("S11", "LLM labels against the human gold labels on the audited items: zero-shot Qwen3-8B (a–c) and the ChatGPT-4o-mini relabels of Ezin et al. (2024) and Savran Kızıltepe et al. (2025) (d–f).",
+      [panel(["Benchmark", "Mislabelled items (original ≠ gold)", "LLM = gold", "LLM = original", "LLM = other class", "Design-weighted share LLM = gold [95% CI]"], a_rows, "(a) Qwen3-8B: items whose original label is wrong", [14, 22, 12, 13, 14, 30]),
        panel(["Benchmark", "Rateable items", "Correct original labels the LLM disagrees with", "Label accuracy: original", "Label accuracy: LLM", "Change, LLM − original (points) [95% CI]"], b_rows,
-             "(b) Relabelling with the LLM (design-weighted label accuracy against gold)", [14, 12, 24, 16, 16, 26]),
-       panel(["Original → gold label", *DS, "All: items", "All: LLM"], c_rows, "(c) Mislabelled items by type of error: number of items where the LLM gives the gold label / the original label / another class", [22, 14, 14, 14, 14, 10, 14])],
-      "Gold sets: rateable items of strata A (label-issue candidates) and R (random non-candidates). One model, one prompt; a secondary analysis. "
-      "Confidence intervals: 2,000 bootstrap resamples within strata.")
+             "(b) Qwen3-8B: relabelling with the LLM (design-weighted label accuracy against gold)", [14, 12, 24, 16, 16, 26]),
+       panel(["Original → gold label", *DS, "All: items", "All: LLM"], c_rows, "(c) Qwen3-8B: mislabelled items by type of error: number of items where the LLM gives the gold label / the original label / another class", [22, 14, 14, 14, 14, 10, 14]),
+       panel(["Benchmark", "Labels", "Gold items with a ChatGPT-4o-mini label", "Mislabelled items among them", "LLM = gold", "LLM = original", "LLM = other class", "Design-weighted share LLM = gold [95% CI]"], d_rows,
+             "(d) ChatGPT-4o-mini relabels: items whose original label is wrong (TRSAv1 and winvoker; Qwen3-8B on the same items for comparison)", [11, 19, 15, 13, 9, 10, 10, 24]),
+       panel(["Benchmark", "Labels", "Correct original labels the LLM disagrees with", "Label accuracy: original", "Label accuracy: LLM", "Change, LLM − original (points) [95% CI]", "Gold-neutral items labelled neutral", "Polar gold items labelled neutral"], e_rows,
+             "(e) ChatGPT-4o-mini relabels: relabelling with the LLM (design-weighted label accuracy against gold, same items)", [11, 19, 15, 11, 10, 20, 12, 12]),
+       panel(["Original → gold label", *XD, "Both: items", "Both: LLM"], f_rows, "(f) ChatGPT-4o-mini relabels: mislabelled items by type of error: number of items where the label is the gold label / the original label / another class", [26, 18, 18, 14, 18])],
+      "Gold sets: rateable items of strata A (label-issue candidates) and R (random non-candidates). Qwen3-8B: one model, one prompt; a secondary analysis. "
+      "Confidence intervals: 2,000 bootstrap resamples within strata. "
+      f"Panels (d)–(f): the ChatGPT-4o-mini labels were provided by their authors for this comparison on 9 December 2026 and are not redistributed; they were matched to the audited items by "
+      f"record identifier and text. Labels exist for all {xp['TRSAv1']['items_sent']} audited TRSAv1 items and for {xp['winvoker']['labels_returned']} of the {xp['winvoker']['items_sent']} audited winvoker items; the relabelled corpus covers "
+      f"product and store reviews only, so {xv['unmatched']['n']} of the {xv['gold_set']['n']} winvoker gold items have no label (the {xv['matched']['n']} items with a label carry {pct(xv['matched']['weighted_share_of_gold_population'])} of the weighted gold population; "
+      f"effective sample size {num(xv['matched']['kish_neff'], 0)}). Design weights are those of the full design. "
+      f"Three TRSAv1 gold items could be matched by text only; without them the TRSAv1 counts in (d) are {iv['raw']['errors_llm_equals_gold']} / {iv['raw']['errors_llm_equals_original']} / {iv['raw']['errors_llm_other']} of {iv['n_errors']} "
+      f"and label accuracy changes from {pct(iv['weighted']['accuracy_original_labels'])} to {pct(iv['weighted']['accuracy_llm_labels'])}.")
 
 # ================================================================== S12
 C = G["contamination"]; a_rows, b_rows, c_rows, d_rows = [], [], [], []

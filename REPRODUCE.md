@@ -48,6 +48,7 @@ Order: `bash tools/reproduce_tables.sh`, then `bash tools/reproduce_revision.sh`
 | `rev_is2.py`, `rev_is2_merge.py` | GPU runs of the revision: one vs three epochs, verdicts, validation loss, contamination by model family, neutral-class reference with transformers | `rev_is2.json` |
 | `rev_is4.py` | agreed-only, random-stratum-only and per-class results of the three-epoch models | `rev_is4.json` |
 | `rev_tables.py`, `rev_is2_tables.py` | working spreadsheets of the same numbers (column headers in Turkish) | `revision_tables_{cpu,gpu}.xlsx` |
+| `rev_extlabels.py` (not run by the script) | agreement of the ChatGPT-4o-mini relabels of Ezin et al. (2024) / Savran Kızıltepe et al. (2025) with the gold labels on the audited TRSAv1 and winvoker items (Supplementary Table S11 d-f). The labels were provided by their authors for this comparison and are not distributed, so this step cannot be rerun from the repository; its derived counts are shipped | `release_data/results/revision/rev_is7c.json` |
 | `make_supplement_tables.py` | Supplementary Tables S1-S14 | `supplement/` |
 | `make_figures.py` | Figures 3 and 4 | `figures/` |
 

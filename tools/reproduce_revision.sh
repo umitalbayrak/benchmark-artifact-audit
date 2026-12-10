@@ -71,6 +71,7 @@ fi
 run gpu_runs_merge         python $S/rev_is2_merge.py out/rev_is2.json out/rev_is2_sections.json out/rev_is1_third.json
 run epochs3_subsets        python $S/rev_is4.py faz4_llm out/rev_results.json out/rev_is2.json out/rev_is4.json
 mkdir -p out/supp_json; cp out/rev_results.json out/rev_extra.json out/rev_is2.json out/rev_is4.json out/json/rev_is1.json out/supp_json/
+cp release_data/results/revision/rev_is7c.json out/supp_json/   # external LLM relabels: derived counts only (the labels are not distributed; see scripts/revision/rev_extlabels.py)
 run tables_cpu             python $S/rev_tables.py out/json release_data/annotation/threshold_inspection.csv out/revision_tables_cpu.xlsx
 run tables_gpu             python $S/rev_is2_tables.py out/rev_is2.json out/rev_results.json out/json/rev_is1.json out/revision_tables_gpu.xlsx
 run supplement_tables      python $S/make_supplement_tables.py out/supplement out/supp_json
